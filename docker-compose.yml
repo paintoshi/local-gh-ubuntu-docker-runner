@@ -1,0 +1,14 @@
+services:
+  runner:
+    build: .
+    image: gh-runner-ubuntu
+    container_name: gh-runner
+    # Keep running until you stop it, and come back when Docker starts
+    restart: unless-stopped
+    # Give docker stop time to let a running job wind down
+    stop_grace_period: 30s
+    # No volume on purpose: the registration lives in the container.
+    # Removing the container (docker compose down) means registering again.
+    # Uncomment if your workflows need to run docker commands:
+    # volumes:
+    #   - /var/run/docker.sock:/var/run/docker.sock
