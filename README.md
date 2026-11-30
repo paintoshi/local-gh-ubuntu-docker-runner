@@ -3,6 +3,8 @@
 A self-hosted Linux runner in a Docker container. Register it once and it
 comes back online by itself after restarts and reboots.
 
+<img width="553" height="150" alt="image" src="https://github.com/user-attachments/assets/69edd409-9c9c-4d7f-aa5b-6056639dcca0" />
+
 ## Setup
 
 1. Build the image:
