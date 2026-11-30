@@ -20,7 +20,7 @@ comes back online by itself after restarts and reboots.
    ```
 
 3. Get a token in GitHub: **Repo > Settings > Actions > Runners > New self-hosted runner**
-   (copy the value after `--token`). Then register (can add more tags as you see fit):
+   (copy the value after `--token`). Then register (can add more labels as you see fit):
 
    ```bash
    docker exec -it gh-runner register-runner --url https://github.com/<owner>/<repo> --token <token> --name <runner-name> --labels docker,ubuntu
@@ -44,7 +44,7 @@ runs-on: [self-hosted, linux, docker]
 runs-on: ${{ vars.DEPLOY_RUNNER && fromJSON(vars.DEPLOY_RUNNER) || 'ubuntu-latest' }}
 ```
 
-Then add the repo variable `DEPLOY_RUNNER` with value (or any custom tags) `["self-hosted","linux","docker"]`
+Then add the repo variable `DEPLOY_RUNNER` with value (or any custom labels) `["self-hosted","linux","docker"]`
 
 ## Everyday commands
 
